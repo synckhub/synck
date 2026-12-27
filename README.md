@@ -1,6 +1,6 @@
 # Synck
 
-[![CI](https://github.com/synergyos/synck/actions/workflows/public-ci.yml/badge.svg)](https://github.com/synergyos/synck/actions/workflows/public-ci.yml)
+[![CI](https://github.com/synckhub/synck/actions/workflows/public-ci.yml/badge.svg)](https://github.com/synckhub/synck/actions/workflows/public-ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE-APACHE)
 
 **Version control for knowledge work.** Synck keeps documents, conversations,
@@ -116,13 +116,13 @@ download a [manual CLI build](docs/cli-builds.md).
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/synergyos/synck/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/synckhub/synck/main/install.ps1 | iex
 ```
 
 macOS / Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/synergyos/synck/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/synckhub/synck/main/install.sh | sh
 ```
 
 See [CLI installation](docs/cli-install.md) for version selection, installation
@@ -137,7 +137,7 @@ your distribution's build tools on Linux, or the Microsoft C++ Build Tools on
 Windows.
 
 ```sh
-git clone https://github.com/synergyos/synck.git
+git clone https://github.com/synckhub/synck.git
 cd synck
 cargo install --locked --path crates/synck-local
 synck --version

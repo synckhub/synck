@@ -53,7 +53,7 @@ fetch() {
     curl --proto '=https' --proto-redir '=https' --fail --silent --show-error \
         --location --retry 3 "$@"
 }
-releases=https://github.com/synergyos/synck/releases
+releases=https://github.com/synckhub/synck/releases
 if [ "$version" = latest ]; then
     resolved=$(fetch --head --output /dev/null --write-out '%{url_effective}' "$releases/latest") ||
         fail "Cannot resolve the latest published release at $releases"
