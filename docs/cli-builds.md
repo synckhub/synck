@@ -5,7 +5,7 @@ In **Actions → Build CLI → Run workflow**, select `main` and enter an existi
 `vX.Y.Z` tag, or run:
 
 ```sh
-gh workflow run build-cli.yml --repo synergyos/synck --ref main -f tag=v0.1.0
+gh workflow run build-cli.yml --repo synckhub/synck --ref main -f tag=v0.1.0
 ```
 
 The tag must be contained in the selected `main` revision, and its workspace
@@ -25,7 +25,7 @@ repository, commits a file and runs `synck fsck` on each platform:
 | `x86_64-pc-windows-msvc` | Windows x86_64 |
 
 After all four builds succeed, the workflow checks the complete asset set and
-creates a **draft** at [GitHub Releases](https://github.com/synergyos/synck/releases).
+creates a **draft** at [GitHub Releases](https://github.com/synckhub/synck/releases).
 The draft contains `synck-<version>-<target>` (`.exe` on Windows),
 `SHA256SUMS.txt`, `install.sh`, `install.ps1`, `LICENSE-APACHE` and `NOTICE`. The manifest covers
 every attached executable, installer and license file. Executables are uploaded

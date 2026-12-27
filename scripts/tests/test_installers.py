@@ -69,13 +69,13 @@ root = Path(os.environ['FIXTURE'])
 url = args[-1]
 with (root / 'requests').open('a') as log:
     log.write(url + '\\n')
-if url == 'https://github.com/synergyos/synck/releases/latest':
+if url == 'https://github.com/synckhub/synck/releases/latest':
     if os.environ.get('TEST_NO_RELEASE') == '1':
-        print('https://github.com/synergyos/synck/releases', end='')
+        print('https://github.com/synckhub/synck/releases', end='')
     else:
-        print('https://github.com/synergyos/synck/releases/tag/' + os.environ['TEST_TAG'], end='')
+        print('https://github.com/synckhub/synck/releases/tag/' + os.environ['TEST_TAG'], end='')
 else:
-    assert url.startswith('https://github.com/synergyos/synck/releases/download/v1.2.3/')
+    assert url.startswith('https://github.com/synckhub/synck/releases/download/v1.2.3/')
     shutil.copyfile(root / url.rsplit('/', 1)[1], args[args.index('--output') + 1])
 """)
         self.wrapper = self.root / "run.ps1"
@@ -90,7 +90,7 @@ function Invoke-RestMethod {
 function Invoke-WebRequest {
     param([switch]$UseBasicParsing, $Uri, $OutFile)
     if (-not $UseBasicParsing) { throw 'UseBasicParsing is required' }
-    if (-not $Uri.StartsWith('https://github.com/synergyos/synck/releases/download/v1.2.3/')) {
+    if (-not $Uri.StartsWith('https://github.com/synckhub/synck/releases/download/v1.2.3/')) {
         throw "Unexpected release URL: $Uri"
     }
     Add-Content -LiteralPath (Join-Path $env:FIXTURE 'requests') -Value $Uri
@@ -191,7 +191,7 @@ try {
                     if platform == "unix":
                         self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
         urls = self.requests.read_text().splitlines()
-        self.assertIn("https://github.com/synergyos/synck/releases/latest", urls)
+        self.assertIn("https://github.com/synckhub/synck/releases/latest", urls)
         self.assertTrue(all("/download/v1.2.3/" in url for url in urls if "/download/" in url))
 
     def test_checksum_failures_preserve_existing_installation(self):

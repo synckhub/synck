@@ -1,6 +1,6 @@
 # Synck
 
-[![CI](https://github.com/synergyos/synck/actions/workflows/public-ci.yml/badge.svg)](https://github.com/synergyos/synck/actions/workflows/public-ci.yml)
+[![CI](https://github.com/synckhub/synck/actions/workflows/public-ci.yml/badge.svg)](https://github.com/synckhub/synck/actions/workflows/public-ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE-APACHE)
 
 **Version control for knowledge work.** Synck keeps documents, conversations,
@@ -85,7 +85,7 @@ private text and metadata include a random salt. `synck fsck`
 `synck clone` gives each person or agent its own working tree. On one machine a
 clone reads its repository in place. Across machines, a server speaking the
 [sync protocol](docs/spec/protocol.md) shares repositories over HTTPS, much like
-a self-hosted Git server. [SynckHub Community](https://github.com/synergyos/synckhub) is one you can run
+a self-hosted Git server. [SynckHub Community](https://github.com/synckhub/synckhub) is one you can run
 yourself (AGPL-3.0, a separate project), with a token per device or agent.
 On another machine, `SYNCK_TOKEN=… synck clone https://sync.example.com/v2/repositories/REPO_ID notes --author Alex`
 makes a clone that commits, pulls and pushes through the server and keeps
@@ -113,13 +113,13 @@ download a [manual CLI build](docs/cli-builds.md).
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/synergyos/synck/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/synckhub/synck/main/install.ps1 | iex
 ```
 
 macOS / Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/synergyos/synck/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/synckhub/synck/main/install.sh | sh
 ```
 
 See [CLI installation](docs/cli-install.md) for version selection, installation
@@ -134,7 +134,7 @@ your distribution's build tools on Linux, or the Microsoft C++ Build Tools on
 Windows.
 
 ```sh
-git clone https://github.com/synergyos/synck.git
+git clone https://github.com/synckhub/synck.git
 cd synck
 cargo install --locked --path crates/synck-local
 synck --version

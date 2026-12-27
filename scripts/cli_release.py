@@ -14,7 +14,7 @@ import tomllib
 import zipfile
 
 
-REPOSITORY = "synergyos/synck"
+REPOSITORY = "synckhub/synck"
 ENVIRONMENT = "synck-release"
 ASSET_LIMIT = 2 * 1024**3
 TARGETS = (
@@ -47,7 +47,7 @@ def validate_source_tag(tag):
     if not re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag):
         raise ValueError("Select an existing vX.Y.Z release tag")
     if os.environ["GITHUB_REPOSITORY"] != REPOSITORY or os.environ["GITHUB_REF"] != "refs/heads/main":
-        raise ValueError("Dispatch the release workflow from synergyos/synck main")
+        raise ValueError("Dispatch the release workflow from synckhub/synck main")
     commit = command("git", "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}")
     subprocess.run(
         ["git", "merge-base", "--is-ancestor", commit, os.environ["GITHUB_SHA"]],

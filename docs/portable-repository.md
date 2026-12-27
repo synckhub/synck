@@ -38,7 +38,7 @@ synck repository checkout ./my-copy --author "Alex"
 ```
 
 `repository import SOURCE DESTINATION` copies a repository on this machine, or
-one a [sync server](https://github.com/synergyos/synckhub/blob/dev/docs/community-server.md)
+one a [sync server](https://github.com/synckhub/synckhub/blob/dev/docs/community-server.md)
 serves, into a new directory as a follower. `repository export DESTINATION
 [--path SOURCE]` is the same copy, read from a repository on this machine,
 including a working repository or a local clone. Every copy takes the same

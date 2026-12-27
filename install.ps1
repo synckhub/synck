@@ -24,15 +24,15 @@ if ($Version -ne 'latest') {
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 if ($Version -eq 'latest') {
     try {
-        $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/synergyos/synck/releases/latest'
+        $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/synckhub/synck/releases/latest'
     } catch {
-        throw "Cannot resolve the latest published release at https://github.com/synergyos/synck/releases. $_"
+        throw "Cannot resolve the latest published release at https://github.com/synckhub/synck/releases. $_"
     }
     $Version = $release.tag_name
     if ($Version -cnotmatch $versionPattern) { throw 'Latest release does not have a supported vX.Y.Z tag.' }
 }
 $asset = "synck-$($Version.Substring(1))-x86_64-pc-windows-msvc.exe"
-$url = "https://github.com/synergyos/synck/releases/download/$Version"
+$url = "https://github.com/synckhub/synck/releases/download/$Version"
 $temporary = Join-Path ([IO.Path]::GetTempPath()) ("synck-" + [guid]::NewGuid().ToString('N'))
 $staged = $null
 try {

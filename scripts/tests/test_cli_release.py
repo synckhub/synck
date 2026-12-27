@@ -220,7 +220,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("\n\n## Changes\n\nFormat 9.\n\n### CLI\n\n- New.\n\n## Install\n", notes)
         self.assertNotIn("Old.", notes)
         self.assertIn(
-            "[rules](https://github.com/synergyos/synck/blob/abc123/docs/rules.md)", notes,
+            "[rules](https://github.com/synckhub/synck/blob/abc123/docs/rules.md)", notes,
         )
         self.assertIn("[site](https://example.org)", notes)
         self.assertNotIn("signed", notes)
