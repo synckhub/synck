@@ -532,7 +532,7 @@ mod tests {
     fn folios_diff_by_their_parts() {
         use std::io::Write;
         let folio = |clause: &str, picture: &str| {
-            let info = r#"{"com.synergyos.folio":{"version":1,"parts":[
+            let info = r#"{"com.synckhub.folio":{"version":1,"parts":[
                 {"id":"a","file":"text.fdoc","name":"Agreement"},
                 {"id":"b","file":"Costs.fsheet"}]}}"#;
             let mut output = std::io::Cursor::new(Vec::new());

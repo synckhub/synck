@@ -21,7 +21,7 @@ use crate::office_text::{MAX_INFLATED, entry_bytes};
 
 #[derive(Deserialize)]
 struct Info {
-    #[serde(rename = "com.synergyos.folio")]
+    #[serde(rename = "com.synckhub.folio")]
     folio: Contents,
 }
 
