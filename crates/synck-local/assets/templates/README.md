@@ -22,5 +22,5 @@ DEFLATE, original part order, fixed timestamps and permissions. Repacking resets
 Office's compression-option flags from 6 to 0, so these are sanitized native
 packages rather than byte-exact Office archives.
 
-Copyright 2026 Jaime Rivas. These fixtures are distributed under the repository's
+Copyright 2026 Synergy Inc. These fixtures are distributed under the repository's
 [Apache-2.0 license](../../../../LICENSE-APACHE).
