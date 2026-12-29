@@ -330,7 +330,15 @@ impl Remote {
             Some(Refusal::Locked { path, owner }) => LocalError::Locked { path, owner },
             Some(Refusal::LockLost) => LocalError::LockLost,
             Some(refusal) => refused(refusal.name()),
-            None => refused(&status.to_string()),
+            // A server's own refusal outside the protocol: JSON that says why.
+            None => match serde_json::from_slice::<serde_json::Value>(body)
+                .ok()
+                .as_ref()
+                .and_then(|reply| reply["message"].as_str())
+            {
+                Some(why) => refused(&format!("{status}: {why}")),
+                None => refused(&status.to_string()),
+            },
         }
     }
 
