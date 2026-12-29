@@ -5,6 +5,9 @@ reads only its own repository format; see [Format and compatibility](docs/format
 
 ## Unreleased
 
+- Synchronization works where `ALL_PROXY` names a SOCKS proxy and
+  `HTTPS_PROXY` an HTTP one, as inside Codex's network limit: the HTTP one is
+  used. Before, every request failed.
 - The sync server left Synck: `synck-server` is now SynckHub Community
   (`synckhub-community`), in its own AGPL-3.0 repository,
   [synckhub/synckhub](https://github.com/synckhub/synckhub). Tokens there carry a role, `read-only` or

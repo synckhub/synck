@@ -33,6 +33,7 @@ use synck_vcs::types::{
 use synck_vcs_sqlite::{SqliteStorage, open_connection, validate_database_family};
 use ureq::http::{Response, StatusCode, Uri};
 use ureq::tls::{RootCerts, TlsConfig};
+use ureq::{Proxy, ProxyProtocol};
 
 use crate::chunk_store::{ChunkStore, OBJECT_STORE_FILE, StorageMode};
 use crate::commands::{
@@ -55,6 +56,40 @@ const RESPONSE_TIMEOUT: Duration = Duration::from_secs(300);
 const PAGE_RECORD_BYTES: usize = MAX_PAGE_BYTES - 64 * 1024;
 /// Every reply but an object pack is a message the protocol bounds.
 const MAX_REPLY_BYTES: u64 = MAX_PAGE_BYTES as u64;
+
+/// `ureq` takes `ALL_PROXY` before the others. When it is a SOCKS proxy, which
+/// this build does not speak, the HTTP proxy named beside it is used: a
+/// sandbox may set both (Codex does). Without one the SOCKS proxy stays and
+/// requests fail, rather than go around it.
+fn usable_proxy(proxy: Option<Proxy>, var: impl Fn(&str) -> Option<String>) -> Option<Proxy> {
+    let speaks =
+        |proxy: &Proxy| matches!(proxy.protocol(), ProxyProtocol::Http | ProxyProtocol::Https);
+    let proxy = proxy?;
+    if speaks(&proxy) {
+        return Some(proxy);
+    }
+    let beside = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"]
+        .into_iter()
+        .filter_map(|name| Proxy::new(&var(name)?).ok())
+        .find(speaks);
+    let Some(beside) = beside else {
+        return Some(proxy);
+    };
+    let mut builder = Proxy::builder(beside.protocol())
+        .host(beside.host())
+        .port(beside.port());
+    if let Some(name) = beside.username() {
+        builder = builder.username(name);
+    }
+    if let Some(password) = beside.password() {
+        builder = builder.password(password);
+    }
+    let direct = var("NO_PROXY").or_else(|| var("no_proxy"));
+    for host in direct.iter().flat_map(|hosts| hosts.split(',')) {
+        builder = builder.no_proxy(host.trim());
+    }
+    builder.build().ok()
+}
 
 fn refused(status: &str) -> LocalError {
     LocalError::Server {
@@ -199,6 +234,9 @@ impl Remote {
         let agent = ureq::Agent::config_builder()
             .http_status_as_error(false)
             .tls_config(tls)
+            .proxy(usable_proxy(Proxy::try_from_env(), |name| {
+                std::env::var(name).ok()
+            }))
             .timeout_connect(Some(CONNECT_TIMEOUT))
             .timeout_recv_response(Some(RESPONSE_TIMEOUT))
             .build()
@@ -2119,4 +2157,25 @@ fn agent_lock(leased: synck_sync::LeasedPath) -> AgentLock {
 
 fn lease_ttl(ttl: u64) -> Result<u32> {
     u32::try_from(ttl).map_err(|_| LocalError::Invalid(format!("lease ttl {ttl} is too long")))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_socks_proxy_gives_way_to_the_http_one_beside_it() {
+        let socks = || Proxy::new("socks5h://127.0.0.1:1080").ok();
+        let var = |name: &str| match name {
+            "HTTPS_PROXY" => Some("http://127.0.0.1:3128".to_string()),
+            "NO_PROXY" => Some("localhost, .inside.test".to_string()),
+            _ => None,
+        };
+        let proxy = usable_proxy(socks(), var).unwrap();
+        assert_eq!((proxy.host(), proxy.port()), ("127.0.0.1", 3128));
+        assert!(proxy.is_no_proxy(&"https://a.inside.test".parse().unwrap()));
+        assert!(!proxy.is_no_proxy(&"https://hub.test".parse().unwrap()));
+        // Never around the proxy.
+        assert_eq!(usable_proxy(socks(), |_| None), socks());
+    }
 }
